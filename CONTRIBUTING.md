@@ -45,9 +45,9 @@
 2. 克隆你的 fork 并添加上游仓库:
 
    ```bash
-   git clone https://github.com/<你的用户名>/aaagame.git
-   cd aaagame
-   git remote add upstream https://github.com/sjr666666/ai-elderly-health-assistant.git
+   git clone https://github.com/<你的用户名>/ai-elderly-health-assistant.git
+   cd ai-elderly-health-assistant
+   git remote add upstream https://github.com/WMK666666/ai-elderly-health-assistant.git
    ```
 
 3. 基于最新 `main` 创建功能分支(**命名规范**:`feat/xxx`、`fix/xxx`、`docs/xxx`、`refactor/xxx`):

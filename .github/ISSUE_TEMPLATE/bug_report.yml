@@ -30,7 +30,7 @@ body:
     attributes:
       label: 运行环境
       description: Node.js / JDK / MySQL / 浏览器版本
-      placeholder: "Node 18, JDK 11, MySQL 8.0, Chrome 126"
+      placeholder: "Node 18+, JDK 17, MySQL 8.0, Chrome 126"
     validations:
       required: true
   - type: textarea
