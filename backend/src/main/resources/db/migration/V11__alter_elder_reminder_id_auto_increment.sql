@@ -1,0 +1,23 @@
+-- V11: 修复 elder_reminder.id 缺少自增属性
+--
+-- 背景（缺陷根因）：
+-- V10 建表时把 id 写成了 `BIGINT NOT NULL COMMENT '主键（雪花ID）'`，既没有 AUTO_INCREMENT，
+-- 也没有任何代码显式赋值。而 ElderReminder 继承 BaseEntity，BaseEntity 上是
+-- `@TableId(type = IdType.AUTO)`——即 MyBatis-Plus 约定「id 交给数据库生成」，
+-- 于是在 INSERT 时根本不带 id 列，MySQL 直接报 `Field 'id' doesn't have a default value`。
+--
+-- 为什么之前一直没暴露：
+-- 1) T2 的单元测试手动 setId(7L)，2) T2 的冒烟测试显式插入 id=999001。
+-- 测试数据自己把 id 补上了，恰好绕过了这条真实路径。只有 AI 语音指令
+-- （create_reminder 工具 → ElderReminderServiceImpl.create()）从零构造对象时才会踩到。
+--
+-- 为什么用 AUTO_INCREMENT 而不是补雪花 id：
+-- 全库其余表（V1 的 20 张、V3 的 3 张、V5 的 knowledge_chunk）id 全部是 AUTO_INCREMENT，
+-- 与 BaseEntity 的 IdType.AUTO 一致。V10 注释里的「雪花ID」判断为从 V7 复制粘贴的残留：
+-- V7 的 rag_feedback 之所以能工作，是因为 RagController 里显式写了
+-- feedback.setId(idGenerator.nextId())，注释与代码是配套的，而 V10 只抄了注释没抄代码。
+-- 因此这里跟随全库既有约定用自增，而不是给单张表引入第二套主键风格。
+--
+-- 注意：本表此前从未成功写入过任何一行（写入必然抛异常），故无需回填历史数据。
+ALTER TABLE elder_reminder
+    MODIFY COLUMN id BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键（自增，见 V11 修复说明）';

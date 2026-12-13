@@ -1,0 +1,80 @@
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+.trae/skills/
+
+# Backend - Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+*.ear
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Backend - Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Backend - Spring Boot
+*.log
+logs/
+backend/uploads/
+
+# Backend - Java
+*.class
+*.tmp
+*.bak
+*.orig
+
+# Frontend - Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+yarn.lock
+!frontend/package-lock.json
+.pnpm-store/
+
+# Frontend - React
+build/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Frontend - General
+dist/
+.cache/
+.parcel-cache/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+db_backups/
+
+# Spring Boot Local Config
+backend/src/main/resources/application-local.properties
+backend/src/main/resources/application-local.yml
+
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# 本地开发/验证产物（含验收脚本与临时凭据文件，不入库）
+output/
+tools/local/
+
+# AI 助手工作区数据（项目笔记、记忆，不属于项目代码）
+.workbuddy/

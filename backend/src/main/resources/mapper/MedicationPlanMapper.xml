@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.backend.mapper.MedicationPlanMapper">
+
+    <select id="selectUserDailyPlans" resultType="com.example.backend.model.entity.MedicationPlan">
+        SELECT * FROM elderly_medication.medication_plan
+        WHERE user_id = #{userId}
+          AND plan_date = #{planDate}
+          AND deleted = 0
+        ORDER BY
+            CASE time_slot
+                WHEN 'morning' THEN 1
+                WHEN 'noon' THEN 2
+                WHEN 'afternoon' THEN 3
+                WHEN 'evening' THEN 4
+                WHEN 'before_bed' THEN 5
+                WHEN 'night' THEN 6
+                ELSE 7
+                END
+    </select>
+
+    <select id="selectUserWeeklyPlans" resultType="com.example.backend.model.entity.MedicationPlan">
+        SELECT * FROM elderly_medication.medication_plan
+        WHERE user_id = #{userId}
+          AND plan_date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY plan_date,
+            CASE time_slot
+            WHEN 'morning' THEN 1
+            WHEN 'noon' THEN 2
+            WHEN 'afternoon' THEN 3
+            WHEN 'evening' THEN 4
+            WHEN 'before_bed' THEN 5
+            WHEN 'night' THEN 6
+            ELSE 7
+            END
+    </select>
+
+    <!--
+        「只给统计用」的周查询：带上 deleted = 0。
+        与上面那条「给显示用」的分工不能混 —— 统计拿带软删的结果算率，率就是错的。
+    -->
+    <select id="selectUserWeeklyPlansActive" resultType="com.example.backend.model.entity.MedicationPlan">
+        SELECT * FROM elderly_medication.medication_plan
+        WHERE user_id = #{userId}
+          AND plan_date BETWEEN #{startDate} AND #{endDate}
+          AND deleted = 0
+        ORDER BY plan_date,
+            CASE time_slot
+            WHEN 'morning' THEN 1
+            WHEN 'noon' THEN 2
+            WHEN 'afternoon' THEN 3
+            WHEN 'evening' THEN 4
+            WHEN 'before_bed' THEN 5
+            WHEN 'night' THEN 6
+            ELSE 7
+            END
+    </select>
+
+    <!-- 不经 @TableLogic 过滤，给 action 接口用 -->
+    <select id="selectByIdIgnoreDeleted" resultType="com.example.backend.model.entity.MedicationPlan">
+        SELECT * FROM elderly_medication.medication_plan
+        WHERE id = #{id}
+          AND user_id = #{userId}
+          -- 故意不写 `is_deleted = 0`：撤销历史记录场景需查询已被软删除的计划
+          LIMIT 1
+    </select>
+
+    <!-- 不经 @TableLogic 过滤，给 action 接口用 -->
+    <!-- updated_at 由 Java 传 #{updatedAt}，不写 NOW()：MySQL 会话时区是 UTC，
+         NOW() 会写 UTC 时间，与框架填充的业务时区混在一列里会差 8 小时 -->
+    <update id="updateStatusIgnoreDeleted">
+        UPDATE elderly_medication.medication_plan
+        SET status = #{status}, updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

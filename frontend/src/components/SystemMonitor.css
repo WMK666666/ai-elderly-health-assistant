@@ -1,0 +1,723 @@
+/*
+ * 开发者监控页样式。
+ *
+ * 刻意不复用 App.css：那一套是给老人端设计的（大字、暖色、大圆角），
+ * 一屏要放二十几个数字的地方用大字会直接溢出。这里从根节点起自带一层
+ * fixed 覆盖层，把 app 的全局背景与字体挡在外面，互不影响。
+ */
+
+.sysmon-root {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow-y: auto;
+  background: #f4f6f9;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sysmon-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+/* ---------- 头部 ---------- */
+
+.sysmon-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sysmon-head h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+
+.sysmon-head p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.sysmon-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sysmon-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.sysmon-pill.on {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.sysmon-pill.off {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.sysmon-clock {
+  font-size: 12px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.sysmon-btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.sysmon-btn:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.sysmon-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.sysmon-btn.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.sysmon-btn.primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+/* ---------- 通用区块 ---------- */
+
+.sysmon-banner {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.sysmon-section {
+  margin-top: 26px;
+}
+
+.sysmon-section h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #334155;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sysmon-h2-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.sysmon-grid {
+  display: grid;
+  /* 固定 3 列 × 2 行：6 张卡排成 5+1 会让最后那张「已运行」孤零零挂在角落，
+     看着像掉了一行。宽度不够时才降列。 */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* 今日消耗是 4 张卡，单独排 4 列，否则同样会 3+1 */
+.sysmon-grid.kpi {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ---------- 指标卡 ---------- */
+
+.sysmon-stat {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px 12px;
+}
+
+/*
+ * 费用与余额单独上色。
+ * 这两类卡是"要拿去对账"的数字，和 CPU 用了几个百分点不是一类信息 ——
+ * 在一排白卡里只靠字号区分不出来。
+ * ⚠️ 底色必须用 200 级色阶（#a7f3d0 / #bfdbfe）：
+ * 50 级（#ecfdf5）在白卡旁边看起来就是白色，改完等于没改；
+ * 100 级（#d1fae5 / #dbeafe）只有在纯白屏幕上勉强分得出，投屏或缩放后又会糊成白。
+ * 只把边框调深更不行 —— 那只是"白卡描了条彩边"，不是背景色。
+ * 绿色只给"花费"，蓝色只给"余额"，不混用：一眼就知道哪张是花的、哪张是剩的。
+ */
+.sysmon-stat.cost {
+  background: #a7f3d0;
+  border-color: #059669;
+}
+
+.sysmon-stat.balance {
+  background: #bfdbfe;
+  border-color: #2563eb;
+}
+
+.sysmon-stat.cost .sysmon-stat-label,
+.sysmon-stat.balance .sysmon-stat-label {
+  color: #334155;
+}
+
+.sysmon-stat.cost .sysmon-stat-sub,
+.sysmon-stat.balance .sysmon-stat-sub {
+  color: #475569;
+}
+
+.sysmon-stat-label {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.sysmon-stat-value {
+  margin-top: 6px;
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.2px;
+}
+
+.sysmon-stat-value.warn {
+  color: #dc2626;
+}
+
+.sysmon-stat-value.money {
+  color: #0f766e;
+}
+
+.sysmon-bar {
+  height: 4px;
+  margin-top: 9px;
+  background: #eef2f7;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sysmon-bar-fill {
+  display: block;
+  height: 100%;
+  background: #3b82f6;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.sysmon-bar-fill.warn {
+  background: #ef4444;
+}
+
+.sysmon-stat-sub {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+/* ⚠️ 这里原本有一条 `.sysmon-grid.kpi .sysmon-stat { background: #fff }`。
+   它比 `.sysmon-stat.cost` 多一个类、权重大，会把费用卡和余额卡的底色
+   一条条刷回白色 —— 改了色却"看起来没改"，就是它干的。已删除。
+   如果以后又要给 KPI 卡统一换底，请用 `.sysmon-grid.kpi .sysmon-stat` 时
+   显式排除上色卡：`.sysmon-grid.kpi .sysmon-stat:not(.cost):not(.balance)`。 */
+
+/* ---------- 依赖体检 ---------- */
+
+/*
+ * 每张卡 = 一个依赖（Redis / MySQL / 磁盘 …）。
+ * 用 auto-fit 而不是固定列数：健康组件有几个由 Spring 决定（以后加了 MQ 会自动多一张），
+ * 写死 3 列就会多出一张孤零零的卡挂在角落。
+ */
+.sysmon-deps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.sysmon-dep {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #10b981;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+/*
+ * 非 UP 一律走这一档：红边而不是整张红底。
+ * 整张红底会把"挂了会怎样"那行字压在红色上，反而难读 ——
+ * 这里要给的是"哪块坏了 + 坏了会怎样"，不是一片警报色。
+ */
+.sysmon-dep.down {
+  border-color: #fecaca;
+  border-left-color: #ef4444;
+  background: #fffafa;
+}
+
+.sysmon-dep-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sysmon-dep-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.sysmon-dep-detail {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #b91c1c;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+/* 「挂了会怎样」是这张卡真正的信息量，所以给它正常字号，而不是当脚注缩到看不清 */
+.sysmon-dep-impact {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* ---------- 小时柱状图 ---------- */
+
+.sysmon-chart {
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.sysmon-chart-title {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.sysmon-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 120px;
+}
+
+.sysmon-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sysmon-bar-area {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sysmon-bar-v {
+  display: block;
+  width: 100%;
+  background: linear-gradient(180deg, #60a5fa, #3b82f6);
+  border-radius: 3px 3px 0 0;
+  min-height: 0;
+  transition: height 0.4s ease;
+}
+
+/* 近期异常那张图的柱子：出现次数 → 红柱，一眼区分"这一分钟有报错" */
+.sysmon-bar-v.bad {
+  background: linear-gradient(180deg, #f87171, #ef4444);
+}
+
+.sysmon-bar-col span {
+  text-align: center;
+  font-size: 10px;
+  color: #64748b;
+  height: 14px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sysmon-bar-col span.dim {
+  color: transparent;
+}
+
+/* ---------- 表格 ---------- */
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.sysmon-table-wrap {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sysmon-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sysmon-table th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 12px;
+  color: #64748b;
+  background: #f8fafc;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.sysmon-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.sysmon-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sysmon-table tbody tr:hover {
+  background: #fafcff;
+}
+
+.sysmon-table tr.fail td {
+  background: #fff7f7;
+}
+
+.sysmon-table td.num,
+.sysmon-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sysmon-table td.money {
+  color: #0f766e;
+}
+
+.sysmon-table td.time {
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sysmon-code {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11px;
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* 入口那一列：中文名在上、技术标识在下，避免和右边的数字挤成一团 */
+.sysmon-code.block {
+  display: block;
+  margin-left: 0;
+  margin-top: 1px;
+  line-height: 1.2;
+}
+
+.sysmon-cell-main {
+  display: block;
+  line-height: 1.3;
+}
+
+.sysmon-empty {
+  padding: 26px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* ---------- 报错明细表 ---------- */
+
+.sysmon-recent {
+  margin-top: 16px;
+}
+
+/* 接口那一列是路径，随时可能是长路径：允许断行，别把表格撑出可视区 */
+.sysmon-table td.path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #334155;
+  word-break: break-all;
+}
+
+/* 异常消息压成一行由后端保证，这里再兜一次：过长的消息省略，不挤走别的列 */
+.sysmon-table td.msg {
+  font-size: 12px;
+  color: #64748b;
+  max-width: 460px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 对账区的说明行 / 未就绪提示 */
+.sysmon-hint {
+  margin: 10px 2px 0;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/*
+ * 「这次没取到数」用警示色。
+ * 灰底那条是"还没好"，黄底这条是"没成，原因如下" —— 两者在页面上必须一眼分得开，
+ * 否则开发者会一直等一个永远不会来的数字。
+ */
+.sysmon-hint.warn {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.tag.ok {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.tag.warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.tag.bad {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.tag.peak {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* ---------- 7 天趋势 ---------- */
+
+.sysmon-days {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sysmon-day {
+  display: grid;
+  grid-template-columns: 52px 1fr 78px 76px;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.sysmon-day-label {
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.sysmon-day-track {
+  height: 10px;
+  background: #f1f5f9;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.sysmon-day-track i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #a5b4fc, #6366f1);
+  border-radius: 5px;
+  transition: width 0.4s ease;
+}
+
+.sysmon-day-num,
+.sysmon-day-cost {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sysmon-day-num {
+  color: #334155;
+}
+
+.sysmon-day-cost {
+  color: #0f766e;
+}
+
+/* ---------- 页脚 ---------- */
+
+.sysmon-foot {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.sysmon-foot b {
+  color: #334155;
+}
+
+.sysmon-foot a {
+  color: #2563eb;
+  margin-left: 6px;
+}
+
+@media (max-width: 900px) {
+  .sysmon-grid,
+  .sysmon-grid.kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .sysmon-day {
+    grid-template-columns: 46px 1fr 66px;
+  }
+
+  .sysmon-day-cost {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .sysmon-grid,
+  .sysmon-grid.kpi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sysmon-inner {
+    padding: 16px 12px 32px;
+  }
+}
+
+/* ---------- 密码门 ---------- */
+
+/* 进页面前的那一个框。刻意做成一张小卡：这一页在没有令牌时什么都不该露。 */
+.sysmon-gate {
+  max-width: 340px;
+  margin: 18vh auto 0;
+  padding: 32px 28px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  text-align: center;
+}
+
+.sysmon-gate h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.sysmon-gate p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.sysmon-gate input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  font-size: 15px;
+  color: #111827;
+  background: #fff;
+  outline: none;
+}
+
+.sysmon-gate input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.sysmon-gate button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sysmon-gate button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.sysmon-gate-error {
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
