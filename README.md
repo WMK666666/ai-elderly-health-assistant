@@ -1,5 +1,13 @@
 # 安芯守护
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://adoptium.net/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.7.18-6DB33F.svg)](https://spring.io/projects/spring-boot)
+[![React](https://img.shields.io/badge/React-18.2-61DAFB.svg)](https://react.dev/)
+[![Tests](https://img.shields.io/badge/tests-1318%20passing-brightgreen.svg)](#)
+[![CI](https://github.com/WMK666666/ai-elderly-health-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/WMK666666/ai-elderly-health-assistant/actions/workflows/ci.yml)
+[![Docker Compose](https://img.shields.io/badge/Docker%20Compose-4%20services-2496ED.svg)](#快速开始)
+
 老人对着麦克风说一句话，系统听懂、复述、等他点头、再把事办成。
 
 面向**独居 / 空巢老人**的用药安全与健康管理应用：老人端以**语音**为主入口（打字是备选），
@@ -288,32 +296,50 @@ docker compose up -d --build
 | [RAG演示话术.md](./docs/RAG演示话术.md) | 演示 3 个场景（可溯源问答 / 药箱个性化 / 降级兜底）+ 答辩备答 |
 | [FunctionCalling与回答质量评测.md](./docs/FunctionCalling与回答质量评测.md) | 工具调用实现 / 评测集 / 👍👎 反馈闭环 / 注入防护 |
 | [AI功能配套文件.md](./docs/AI功能配套文件.md) | AI 能力配套说明 |
-| [PRODUCTION_READINESS.md](./docs/PRODUCTION_READINESS.md) | 上线就绪度自评 |
 | [视频演示稿.md](./docs/视频演示稿.md) | 演示视频口播稿 |
+| [SECURITY.md](./SECURITY.md) | 安全策略与漏洞报告流程 |
 
 ## 功能截图
 
+> 全部截图取自当前 `main` 分支的实际运行界面（Docker Compose 四容器启动后真机截取，非设计稿）。
+
+系统架构 —— 老人端 / 家属端 / 后端 / MySQL / Redis / 外部 AI 与语音服务的整体关系：
+
+![系统架构](docs/images/architecture.png)
+
 ### 老人端
-
-登录界面（渐变色 + 大字体，适配老年人视觉）：
-
-![老人端登录](docs/images/elder-login.png)
 
 登录后首页 —— 常用功能、SOS 紧急求助、今日养生科普：
 
 ![老人端首页](docs/images/elder-home.png)
 
-AI 紧急助手 —— 红色呼叫家人一键直达，8 大紧急情况分类标签引导：
+用药日历 —— 按日期 + 时段排的日常用药，一眼看清这一顿吃没吃：
 
-![AI 紧急助手](docs/images/elder-ai.png)
+![用药日历](docs/images/elder-calendar.png)
 
 家庭药箱 —— 搜索 / 新增 / 多选，药品状态一目了然：
 
 ![家庭药箱](docs/images/elder-box.png)
 
+拍照识药 —— 拍药盒 / 说明书，OCR 认字后自动填药品信息：
+
+![拍照识药](docs/images/elder-ocr.png)
+
+用药冲突检测 —— 药品之间、药品与食物、药品与本人过敏史 / 慢病的相互作用提示：
+
+![用药冲突检测](docs/images/elder-conflict.png)
+
 用药问问 —— RAG 用药知识问答：引用可溯源、药箱个性化、大字条目化、荧光笔高亮：
 
 ![用药问问](docs/images/elder-rag.png)
+
+健康记录 —— 血压 / 血糖等体征的趋势与录入（支持一句话口述记数据）：
+
+![健康记录](docs/images/elder-health.png)
+
+AI 紧急助手 —— 红色呼叫家人一键直达，紧急情况分类标签引导：
+
+![AI 紧急助手](docs/images/elder-ai.png)
 
 ### 家属端（移动端风格）
 
@@ -324,6 +350,12 @@ AI 紧急助手 —— 红色呼叫家人一键直达，8 大紧急情况分类�
 老人详情 —— 今日用药计划、紧急事件、临期药品分块展示，一屏掌握：
 
 ![老人详情](docs/images/guardian-elder-detail.png)
+
+### 运维监控
+
+系统监控（`/system`）—— AI 调用量、token 消耗、成功失败率、堆内存与线程池健康度：
+
+![系统监控](docs/images/system-monitor.png)
 
 ## 功能特性
 
