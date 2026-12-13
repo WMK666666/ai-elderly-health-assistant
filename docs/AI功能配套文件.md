@@ -809,63 +809,63 @@ GET /api/ai/tts?text={text}&speechRate={5}
 
 | 文件 | 说明 |
 | --- | --- |
-| [DeepSeekService.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/DeepSeekService.java) | 接口定义 |
-| [DeepSeekServiceImpl.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/impl/DeepSeekServiceImpl.java) | 实现（含 P-01~P-08 提示词和全部本地降级规则） |
+| [DeepSeekService.java](../backend/src/main/java/com/example/backend/service/DeepSeekService.java) | 接口定义 |
+| [DeepSeekServiceImpl.java](../backend/src/main/java/com/example/backend/service/impl/DeepSeekServiceImpl.java) | 实现（含 P-01~P-08 提示词和全部本地降级规则） |
 
 ### 6.2 紧急咨询
 
 | 文件 | 说明 |
 | --- | --- |
-| [AiEmergencyService.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/impl/AiEmergencyService.java) | 接口定义 |
-| [AiEmergencyServiceImpl.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/impl/AiEmergencyServiceImpl.java) | 实现（含 P-10 提示词和 14 条离线应答） |
+| [AiEmergencyService.java](../backend/src/main/java/com/example/backend/service/impl/AiEmergencyService.java) | 接口定义 |
+| [AiEmergencyServiceImpl.java](../backend/src/main/java/com/example/backend/service/impl/AiEmergencyServiceImpl.java) | 实现（含 P-10 提示词和 14 条离线应答） |
 
 ### 6.3 用药周报
 
 | 文件 | 说明 |
 | --- | --- |
-| [WeeklyReportServiceImpl.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/impl/WeeklyReportServiceImpl.java) | 含 P-09 周报提示词构建 |
+| [WeeklyReportServiceImpl.java](../backend/src/main/java/com/example/backend/service/impl/WeeklyReportServiceImpl.java) | 含 P-09 周报提示词构建 |
 
 ### 6.4 百度 OCR
 
 | 文件 | 说明 |
 | --- | --- |
-| [BaiduOcrConfig.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/config/BaiduOcrConfig.java) | 配置类 |
-| [OcrServiceImpl.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/impl/OcrServiceImpl.java) | 上传+同步入口 |
-| [OcrAsyncServiceImpl.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/impl/OcrAsyncServiceImpl.java) | 异步 OCR 工作流 |
-| [DrugRecognitionServiceImpl.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/impl/DrugRecognitionServiceImpl.java) | OCR 结果→药品匹配 |
+| [BaiduOcrConfig.java](../backend/src/main/java/com/example/backend/config/BaiduOcrConfig.java) | 配置类 |
+| [OcrServiceImpl.java](../backend/src/main/java/com/example/backend/service/impl/OcrServiceImpl.java) | 上传+同步入口 |
+| [OcrAsyncServiceImpl.java](../backend/src/main/java/com/example/backend/service/impl/OcrAsyncServiceImpl.java) | 异步 OCR 工作流 |
+| [DrugRecognitionServiceImpl.java](../backend/src/main/java/com/example/backend/service/impl/DrugRecognitionServiceImpl.java) | OCR 结果→药品匹配 |
 
 ### 6.5 百度 TTS
 
 | 文件 | 说明 |
 | --- | --- |
-| [BaiduTtsConfig.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/config/BaiduTtsConfig.java) | 配置类 |
-| [BaiduTtsService.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/BaiduTtsService.java) | 接口定义 |
-| [BaiduTtsServiceImpl.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/impl/BaiduTtsServiceImpl.java) | 实现（含 Redis token 缓存） |
+| [BaiduTtsConfig.java](../backend/src/main/java/com/example/backend/config/BaiduTtsConfig.java) | 配置类 |
+| [BaiduTtsService.java](../backend/src/main/java/com/example/backend/service/BaiduTtsService.java) | 接口定义 |
+| [BaiduTtsServiceImpl.java](../backend/src/main/java/com/example/backend/service/impl/BaiduTtsServiceImpl.java) | 实现（含 Redis token 缓存） |
 
 ### 6.6 药品详情降级
 
 | 文件 | 说明 |
 | --- | --- |
-| [DrugServiceImpl.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/impl/DrugServiceImpl.java) | 三级降级：数据库 → AI 补全 → 友好 fallback |
+| [DrugServiceImpl.java](../backend/src/main/java/com/example/backend/service/impl/DrugServiceImpl.java) | 三级降级：数据库 → AI 补全 → 友好 fallback |
 
 ### 6.7 每日一课
 
 | 文件 | 说明 |
 | --- | --- |
-| [DailyLessonServiceImpl.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/service/impl/DailyLessonServiceImpl.java) | 调用 DeepSeek P-08 生成每日科普（含缓存和重试） |
+| [DailyLessonServiceImpl.java](../backend/src/main/java/com/example/backend/service/impl/DailyLessonServiceImpl.java) | 调用 DeepSeek P-08 生成每日科普（含缓存和重试） |
 
 ### 6.8 Controller 入口
 
 | 文件 | API 端点 |
 | --- | --- |
-| [AiController.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/controller/AiController.java) | `/api/ai/elderly-guide`、`/api/ai/follow-up-question`、`/api/ai/tts`、`/api/ai/classify-drug` |
-| [DrugConflictController.java](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/java/com/example/backend/controller/DrugConflictController.java) | `/api/conflict/check`、`/api/conflict/analyze`、`/api/conflict/quick-check`、`/api/conflict/quick-check-local`、`/api/conflict/check-with-profile` |
+| [AiController.java](../backend/src/main/java/com/example/backend/controller/AiController.java) | `/api/ai/elderly-guide`、`/api/ai/follow-up-question`、`/api/ai/tts`、`/api/ai/classify-drug` |
+| [DrugConflictController.java](../backend/src/main/java/com/example/backend/controller/DrugConflictController.java) | `/api/conflict/check`、`/api/conflict/analyze`、`/api/conflict/quick-check`、`/api/conflict/quick-check-local`、`/api/conflict/check-with-profile` |
 
 ### 6.9 配置文件
 
 | 文件 | 说明 |
 | --- | --- |
-| [application.properties](file:///d:/Develop/aaagame/innovative-ideas-challenge/backend/src/main/resources/application.properties) | 第 62-85 行包含百度 OCR/TTS 和 DeepSeek 的全部配置项 |
+| [application.properties](../backend/src/main/resources/application.properties) | 第 62-85 行包含百度 OCR/TTS 和 DeepSeek 的全部配置项 |
 
 ---
 

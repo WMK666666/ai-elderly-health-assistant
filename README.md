@@ -261,6 +261,10 @@ cp .env.example .env
 | `APP_CORS_ALLOWED_ORIGINS` | 允许的前端来源，如 `http://localhost` |
 | `DEEPSEEK_API_KEY` | DeepSeek Key（AI 回答生成，可选） |
 | `SILICONFLOW_API_KEY` | bge-m3 语义检索用（可选）。留空时向量检索降级为 512 维本地哈希，项目仍可正常运行 |
+| `BAIDU_OCR_API_KEY` / `BAIDU_OCR_SECRET_KEY` | 百度 OCR（拍照识药）；留空则该功能不可用 |
+| `BAIDU_TTS_API_KEY` / `BAIDU_TTS_SECRET_KEY` | 百度语音合成（播报）；留空降级浏览器自带语音 |
+| `ALIYUN_OSS_BUCKET` / `ALIYUN_OSS_ENDPOINT` / `ALIYUN_OSS_REGION` | 阿里云 OSS 客户端配置，**当前代码中尚未接入业务调用**（药盒照片上传走容器本地卷 `uploads-data`），属预留能力。只有填了 `ALIYUN_OSS_ACCESS_KEY_ID` 与 `ALIYUN_OSS_ACCESS_KEY_SECRET` 才会创建 OSS 客户端 |
+| `MONITOR_PASSWORD` / `ADMIN_TOKEN` | 运维入口口令：前者控制 `/system` 监控页，后者控制知识库入库接口；留空则对应入口关闭 |
 | `BAIDU_ASR_API_KEY` / `BAIDU_ASR_SECRET_KEY` | 百度语音识别 Key（可选；**留空自动复用 TTS 的 Key**） |
 
 **第二步：启动**

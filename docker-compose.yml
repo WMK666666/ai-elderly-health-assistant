@@ -53,6 +53,11 @@ services:
       APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:?APP_CORS_ALLOWED_ORIGINS is required}
       ALIYUN_OSS_ACCESS_KEY_ID: ${ALIYUN_OSS_ACCESS_KEY_ID:-}
       ALIYUN_OSS_ACCESS_KEY_SECRET: ${ALIYUN_OSS_ACCESS_KEY_SECRET:-}
+      # ⚠️ 下面三项必须在这里给默认值：compose 传了空字符串会让 Spring 的
+      # ${ALIYUN_OSS_ENDPOINT:默认值} 失效（变量"存在但为空"时默认值不生效）。
+      ALIYUN_OSS_BUCKET: ${ALIYUN_OSS_BUCKET:-your-oss-bucket-name}
+      ALIYUN_OSS_ENDPOINT: ${ALIYUN_OSS_ENDPOINT:-oss-cn-shenzhen.aliyuncs.com}
+      ALIYUN_OSS_REGION: ${ALIYUN_OSS_REGION:-cn-shenzhen}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       DEEPSEEK_API_URL: ${DEEPSEEK_API_URL:-https://api.deepseek.com/v1}
       # 知识库向量嵌入（SiliconFlow bge-m3）。留空则降级为 512 维本地哈希向量
