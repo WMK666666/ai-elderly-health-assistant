@@ -655,8 +655,9 @@ ai-elderly-health-assistant/
 非常欢迎任何形式的贡献：提 Bug、建议功能、改进文档、提交代码！
 
 - 📝 想贡献代码？请先阅读 **[贡献指南](./CONTRIBUTING.md)** —— 含开发环境搭建、代码规范与 PR 流程
-- 🐛 遇到问题？到 **[Issues](https://gitee.com/wang-mingkaioio/ai-elderly-health-assistant/issues)** 提交
-- 💬 有想法想讨论？欢迎到 **[Discussions](https://gitee.com/wang-mingkaioio/ai-elderly-health-assistant/issues)** 交流
+- 🐛 遇到问题？到 **[Issues](https://github.com/WMK666666/ai-elderly-health-assistant/issues)** 提交，提交前请先搜索是否已有相同问题
+- 🔒 发现安全漏洞？**请不要开公开 Issue**，按 **[SECURITY.md](./SECURITY.md)** 私下报告
+- 💬 想交流想法？到 **[Gitee 镜像仓库](https://gitee.com/wang-mingkaioio/ai-elderly-health-assistant)** 留言
 
 > 本项目遵循 [Contributor Covenant](./CODE_OF_CONDUCT.md) 行为准则。
 
